@@ -11,7 +11,7 @@ public class Main {
         Database database = new Database();
         List<ItemCardapio> itens = database.listaDeItensCardapio();
 
-        Map<ItemCardapio.CategoriaCardapio, Integer> itensPorCategoria = new HashMap<>();
+        Map<ItemCardapio.CategoriaCardapio, Integer> itensPorCategoria = new LinkedHashMap<>();
 
         for (ItemCardapio item : itens) {
             ItemCardapio.CategoriaCardapio categoria = item.categoria();
@@ -30,6 +30,7 @@ public class Main {
         itens.stream()
                 .collect(Collectors.groupingBy(
                         ItemCardapio::categoria,
+                        LinkedHashMap::new,
                         Collectors.counting()
                 )).forEach(
                         (key, value) -> System.out.println(key + " = " + value)
