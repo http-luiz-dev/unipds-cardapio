@@ -11,17 +11,29 @@ public class Main {
         Database database = new Database();
         List<ItemCardapio> itens = database.listaDeItensCardapio();
 
-        Comparator<ItemCardapio.CategoriaCardapio> comparadorNome = Comparator.comparing(ItemCardapio.CategoriaCardapio::name);
-        Set<ItemCardapio.CategoriaCardapio> categorias = new TreeSet<>(comparadorNome);
+        Map<ItemCardapio.CategoriaCardapio, Integer> itensPorCategoria = new HashMap<>();
 
         for (ItemCardapio item : itens) {
-            categorias.add(item.categoria());
+            ItemCardapio.CategoriaCardapio categoria = item.categoria();
+            if(!itensPorCategoria.containsKey(categoria)) {
+                itensPorCategoria.put(categoria, 1);
+            }else {
+                Integer quantidadeAnterior = itensPorCategoria.get(categoria);
+                itensPorCategoria.put(categoria, quantidadeAnterior + 1);
+            }
         }
 
-        categorias.forEach(System.out::println);
-        System.out.println("--------------");
-        itens.stream().map(ItemCardapio::categoria).collect(Collectors.toCollection( () -> new TreeSet<>(comparadorNome) )).forEach(System.out::println);
+        System.out.println(itensPorCategoria);
 
+        System.out.println("------------");
+
+        itens.stream()
+                .collect(Collectors.groupingBy(
+                        ItemCardapio::categoria,
+                        Collectors.counting()
+                )).forEach(
+                        (key, value) -> System.out.println(key + " = " + value)
+                );
 
     }
 }
