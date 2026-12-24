@@ -11,6 +11,9 @@ public class Main {
         Database database = new Database();
         List<ItemCardapio> itens = database.listaDeItensCardapio();
 
-        System.out.println(database.findById(1));
+        Optional<ItemCardapio> itemOp = database.findById(13);
+        String message = itemOp.map(ItemCardapio::toString).orElse("Não encontrado");
+
+        System.out.println(message);
     }
 }
