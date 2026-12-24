@@ -64,4 +64,8 @@ public class Database {
 
         return itens;
     }
+
+    public ItemCardapio findById(long id) {
+        return  this.listaDeItensCardapio().stream().filter( i -> i.id() == id ).findFirst().orElse(null);
+    }
 }
