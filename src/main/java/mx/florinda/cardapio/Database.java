@@ -8,6 +8,7 @@ import java.util.List;
 import static mx.florinda.cardapio.ItemCardapio.CategoriaCardapio.*;
 
 public class Database {
+
     public List<ItemCardapio> listaDeItensCardapio(){
         List<ItemCardapio> itens = new LinkedList<ItemCardapio>();
 
