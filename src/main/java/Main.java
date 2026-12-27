@@ -3,39 +3,28 @@ import mx.florinda.cardapio.HistoricoVisualizacao;
 import mx.florinda.cardapio.ItemCardapio;
 
 
+import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 
 public class Main {
     public static void main(String[] args) throws InterruptedException {
         Database database = new Database();
-        //HISTORICO DE VISUALIZAÇÃO DE CARDAPIO
-        HistoricoVisualizacao historicoVisualizacao = new HistoricoVisualizacao(database);
 
-        historicoVisualizacao.registrarVisualizacao(1l);
-        historicoVisualizacao.registrarVisualizacao(2l);
-        historicoVisualizacao.registrarVisualizacao(3l);
-        historicoVisualizacao.registrarVisualizacao(4l);
-        historicoVisualizacao.registrarVisualizacao(100l);
-
-        historicoVisualizacao.listarVisualizacoes();
-        historicoVisualizacao.mostrarTotalItensVisualizados();
-
-        Long idParaRemover = 1L;
-        boolean itemRemovido = database.removerItemCardapio(idParaRemover);
-        if(itemRemovido) {
-            System.out.println("Item removido " + idParaRemover);
-        }else {
+        //PRECISO ALTERAR O PRECO DE UM ITEM DO CARDAPIO
+        Optional<ItemCardapio> itemAlterado = database.findById(2L);
+        if (itemAlterado.isEmpty()) {
             System.out.println("Item não encontrado");
+        }else {
+            System.out.printf("\n%s = R$ %s", itemAlterado.get().nome(), itemAlterado.get().preco());
+            boolean valorAlterado = database.alterarPreco(2L, new BigDecimal("3.99"));
+
+
+            itemAlterado = database.findById(2L);
+            //PODE GERAR EXCEÇÃO, MAS NESSE CASO NÃO GERA POIS JÁ GARANTI QUE EXISTE NO IF EXTERNO E O ITEM DE FATO ESTÁ NO MAP
+            System.out.printf("\n%s = R$ %s", itemAlterado.get().nome(), itemAlterado.get().preco());
         }
 
-        database.listaDeItensCardapio().forEach(System.out::println);
-        System.out.println("Solicitando gc com weakhashmap");
-        System.gc();
-        Thread.sleep(500);
-        
 
-        historicoVisualizacao.mostrarTotalItensVisualizados();
-        historicoVisualizacao.listarVisualizacoes();
     }
 }

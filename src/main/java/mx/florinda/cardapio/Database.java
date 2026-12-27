@@ -75,4 +75,15 @@ public class Database {
 
         return removedItem != null;
     }
+
+    public boolean alterarPreco(Long id , BigDecimal novoPreco) {
+        ItemCardapio itemCardapio = itensById.get(id);
+
+        if(itemCardapio == null)
+            return false;
+
+        ItemCardapio itemCardapioComPrecoAlterado =  itemCardapio.alterarPreco(novoPreco);
+        itensById.put(id, itemCardapioComPrecoAlterado);
+        return true;
+    }
 }
