@@ -9,8 +9,7 @@ public class ClientViaCep {
     public static void main(String[] args) throws Exception {
         URI uri = URI.create("https://viacep.com.br/ws/01001000/json/");
 
-        try (HttpClient httpClient = HttpClient.newHttpClient();
-        ) {
+        try (HttpClient httpClient = HttpClient.newHttpClient()) {
             HttpRequest httpRequest = HttpRequest.newBuilder(uri).build();
             HttpResponse<String> httpResponse = httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofString());
 
