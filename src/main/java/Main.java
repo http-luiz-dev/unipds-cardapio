@@ -11,7 +11,7 @@ public class Main {
 
         //ocasiona colisão de keys por conta dos equals e hash code, se queiser comparação identity (==) se usa o identityhashmap
         database.alterarPreco(2L, new BigDecimal("3.99"));
-        database.alterarPreco(2L, new BigDecimal("2.99"));
+        database.alterarPreco(2L, new BigDecimal("4.50"));
         database.alterarPreco(2L, new BigDecimal("4.99"));
 
         database.imprimirRastroAuditoriaPrecos();
