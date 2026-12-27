@@ -15,7 +15,7 @@ public class HistoricoVisualizacao {
     }
 
     public void registrarVisualizacao(Long itemId){
-        var optionalItem = database.findById(itemId);
+        var optionalItem = database.obterPorId(itemId);
         if(optionalItem.isEmpty()){
             System.out.println("Item não encontrado " + itemId);
             return;
