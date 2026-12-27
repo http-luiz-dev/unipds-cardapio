@@ -22,7 +22,7 @@ public class Main {
         historicoVisualizacao.mostrarTotalItensVisualizados();
 
         Long idParaRemover = 1L;
-        boolean itemRemovido = database.removerItemCardapaio(idParaRemover);
+        boolean itemRemovido = database.removerItemCardapio(idParaRemover);
         if(itemRemovido) {
             System.out.println("Item removido " + idParaRemover);
         }else {

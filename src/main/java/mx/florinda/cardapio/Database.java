@@ -69,7 +69,7 @@ public class Database {
         return Optional.ofNullable(itensById.get(id));
     }
 
-    public boolean removerItemCardapaio(Long idParaRemover) {
+    public boolean removerItemCardapio(Long idParaRemover) {
 
         ItemCardapio removedItem = itensById.remove(idParaRemover);
 
