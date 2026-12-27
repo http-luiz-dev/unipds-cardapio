@@ -30,7 +30,7 @@ public class Main {
         }
 
         database.listaDeItensCardapio().forEach(System.out::println);
-        System.out.println("Solicitando gc com hashmap simples");
+        System.out.println("Solicitando gc com weakhashmap");
         System.gc();
         Thread.sleep(500);
         
